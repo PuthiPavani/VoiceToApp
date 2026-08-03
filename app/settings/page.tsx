@@ -1,0 +1,12 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { defaultSettings, readSettings, writeSettings, type AppSettings } from "../../lib/local-data";
+
+export default function SettingsPage() {
+  const [settings, setSettings] = useState<AppSettings>(defaultSettings);
+  useEffect(() => setSettings(readSettings()), []);
+  function update<K extends keyof AppSettings>(key: K, value: AppSettings[K]) { const next = { ...settings, [key]: value }; setSettings(next); writeSettings(next); }
+  return <main className={`settings-page ${settings.theme}`}><header><Link href="/" className="brand"><span className="brand-mark">✦</span>Voice<span className="brand-accent">to</span>App</Link><Link href="/" className="back">← Back to workspace</Link></header><section className="settings-card"><p className="eyebrow">PREFERENCES</p><h1>Settings</h1><p className="settings-intro">These controls are stored only in this browser.</p><label>Theme<select value={settings.theme} onChange={e=>update("theme",e.target.value as AppSettings["theme"])}><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Gemini model<input value={settings.model} onChange={e=>update("model",e.target.value)} placeholder="gemini-2.5-flash"/></label><label>Voice language<select value={settings.voiceLanguage} onChange={e=>update("voiceLanguage",e.target.value)}><option value="en-US">English (United States)</option><option value="en-IN">English (India)</option><option value="en-GB">English (United Kingdom)</option></select></label><label>Speech speed <input type="range" min="0.7" max="1.4" step="0.1" value={settings.speechRate} onChange={e=>update("speechRate",Number(e.target.value))}/><span>{settings.speechRate.toFixed(1)}×</span></label><Toggle label="Voice feedback" value={settings.voiceFeedback} onChange={value=>update("voiceFeedback",value)}/><Toggle label="Auto-save generated apps" value={settings.autoSave} onChange={value=>update("autoSave",value)}/><Toggle label="Automatic retry for Gemini" value={settings.autoRetry} onChange={value=>update("autoRetry",value)}/></section></main>;
+}
+function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (value: boolean) => void }) { return <label className="toggle"><span>{label}</span><input type="checkbox" checked={value} onChange={e=>onChange(e.target.checked)}/><i/></label>; }

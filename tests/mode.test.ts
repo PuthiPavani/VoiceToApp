@@ -1,0 +1,3 @@
+import { describe, expect, it } from "vitest";
+import { isLiveMode } from "../lib/mode";
+describe("hybrid mode", () => { it("falls back to demo without a Gemini key", () => { const old=process.env.GEMINI_API_KEY; const oldMode=process.env.DEMO_MODE; delete process.env.GEMINI_API_KEY; process.env.DEMO_MODE="false"; expect(isLiveMode()).toBe(false); process.env.GEMINI_API_KEY=old; process.env.DEMO_MODE=oldMode; }); it("requires both live opt-in and a key", () => { const old=process.env.GEMINI_API_KEY; const oldMode=process.env.DEMO_MODE; process.env.GEMINI_API_KEY="test"; process.env.DEMO_MODE="false"; expect(isLiveMode()).toBe(true); process.env.GEMINI_API_KEY=old; process.env.DEMO_MODE=oldMode; }); });

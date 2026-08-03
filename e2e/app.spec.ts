@@ -1,0 +1,2 @@
+import { test, expect } from "@playwright/test";
+test("a selected bundled app builds and works", async ({ page }) => { await page.goto("/"); await page.getByRole("button", { name: /Focus list/i }).first().click(); const frame = page.frameLocator('[data-testid="app-preview"]'); await expect(frame.getByText("Focus list")).toBeVisible(); await frame.getByPlaceholder("Add one important thing").fill("Make tea"); await frame.getByRole("button", { name: "Add" }).click(); await expect(frame.getByText("Make tea")).toBeVisible(); });
